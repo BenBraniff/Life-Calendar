@@ -1,3 +1,9 @@
+:root {
+  --calendar-cell-size: 15px;
+  --calendar-gap: 2px;
+  --calendar-row-label-width: 20px;
+}
+
 .App {
   text-align: center;
 }
@@ -15,13 +21,77 @@ body * {
 
 table {
   margin: auto;
+  max-width: 100%;
 }
 
 td {
   text-align: left;
   padding-left: 10px;
+  overflow-wrap: anywhere;
 }
 
 .squares {
   background-color: black;
+}
+
+.calendar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--calendar-gap);
+  margin: 30px;
+}
+
+.calendar-column-labels {
+  display: grid;
+  grid-template-columns: var(--calendar-row-label-width) repeat(52, var(--calendar-cell-size));
+  gap: var(--calendar-gap);
+}
+
+.calendar-column-label {
+  text-align: center;
+  font-size: 10px;
+}
+
+.calendar-row {
+  display: flex;
+  align-items: center;
+}
+
+.calendar-row-label {
+  width: var(--calendar-row-label-width);
+  text-align: center;
+  font-size: 10px;
+}
+
+.calendar-row-grid {
+  display: grid;
+  grid-template-columns: repeat(52, var(--calendar-cell-size));
+  gap: var(--calendar-gap);
+}
+
+@media (max-width: 600px) {
+  :root {
+    --calendar-cell-size: calc((100vw - 71px) / 52);
+    --calendar-gap: 1px;
+    --calendar-row-label-width: 12px;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  table {
+    width: calc(100% - 16px);
+    table-layout: fixed;
+  }
+
+  .calendar-container {
+    margin: 8px 4px;
+  }
+
+  .calendar-column-label,
+  .calendar-row-label {
+    font-size: 6px;
+  }
 }

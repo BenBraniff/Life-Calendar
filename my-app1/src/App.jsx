@@ -76,30 +76,8 @@ function App() {
   const rows = 90;
   const columns = 52;
 
-  const containerStyle = {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    gap: "2px",
-    margin: "30px"
-  };
-
-  const gridStyle = {
-    display: "grid",
-    gridTemplateColumns: `auto repeat(${columns}, 10px)`, // Extra column for row labels
-    gap: "2px", // Optional spacing
-    justifyContent: "center", // Horizontally center the grid
-  };
-
-  const labelsRowStyle = {
-    display: "grid",
-    gridTemplateColumns: `auto repeat(${columns}, 15px)`, // Extra column for the labels
-    gap: "2px",
-    marginLeft: "20px"
-  };
-
   const columnLabels = Array.from({ length: columns }, (_, index) => (
-    <div key={index} style={{ textAlign: "center", fontSize: "10px" }}>
+    <div key={index} className="calendar-column-label">
       {index + 1}
     </div>
   ));
@@ -142,8 +120,8 @@ function App() {
     
     
     return {
-      width: "15px",
-      height: "15px",
+      width: "var(--calendar-cell-size)",
+      height: "var(--calendar-cell-size)",
       backgroundColor: theColor,
     };
   };
@@ -154,17 +132,11 @@ function App() {
   });
 
   const gridWithRowLabels = Array.from({ length: rows }, (_, rowIndex) => (
-    <div key={rowIndex} style={{ display: "flex", alignItems: "center" }}>
-      <div style={{ width: "20px", textAlign: "center", fontSize: "10px" }}>
+    <div key={rowIndex} className="calendar-row">
+      <div className="calendar-row-label">
         {rowIndex}
       </div>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: `repeat(${columns}, 15px)`,
-          gap: "2px",
-        }}
-      >
+      <div className="calendar-row-grid">
         {squares.slice(rowIndex * columns, (rowIndex + 1) * columns)}
       </div>
     </div>
@@ -207,9 +179,9 @@ function App() {
                 </select></td></tr>
         </tbody>
       </table>
-      <div style={containerStyle}>
+      <div className="calendar-container">
         {/* Column labels */}
-        <div style={labelsRowStyle}>
+        <div className="calendar-column-labels">
           <div></div> {/* Empty space for alignment */}
           {columnLabels}
         </div>
